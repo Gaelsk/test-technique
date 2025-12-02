@@ -6,6 +6,11 @@ import { createServer } from 'http';
 import { Server as SocketIOServer } from 'socket.io';
 import { connectDatabase } from './config/database';
 import { connectRedis } from './config/redis';
+import productFeatureRoutes from './routes/productFeatureRoutes';
+import statsRoutes from './routes/statsRoutes';
+import adminRoutes from './routes/adminRoutes';
+import { productFeatureService } from './services/productFeatureService';
+import { advancedRateLimiter } from './middleware/advancedRateLimiter';
 
 dotenv.config();
 
@@ -44,6 +49,14 @@ io.on('connection', (socket) => {
     console.log('User disconnected:', socket.id);
   });
 });
+
+// Set Socket.io instance in service
+productFeatureService.setSocketIO(io);
+
+// Routes
+app.use('/api/live-events', advancedRateLimiter('normal'), productFeatureRoutes);
+app.use('/api/live-events', advancedRateLimiter('normal'), statsRoutes);
+app.use('/api/admin', advancedRateLimiter('strict'), adminRoutes);
 
 // Health check
 app.get('/health', (req, res) => {
