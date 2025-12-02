@@ -5,7 +5,6 @@ import { useChat } from '@/hooks/useChat'
 import { ChatMessage } from './ChatMessage'
 import { ChatInput } from './ChatInput'
 import { TypingIndicator } from './TypingIndicator'
-import { FixedSizeList } from 'react-window'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
