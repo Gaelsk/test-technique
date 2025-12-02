@@ -45,15 +45,36 @@ export function EnhancedChat({
   const [isScrolled, setIsScrolled] = useState(false)
   const messagesContainerRef = useRef<HTMLDivElement>(null)
 
-  // Toggle dark mode
+  // Initialize and sync dark mode
   useEffect(() => {
+    // Check initial state
     const isDark = document.documentElement.classList.contains('dark')
     setDarkMode(isDark)
+
+    // Watch for changes to the class
+    const observer = new MutationObserver(() => {
+      const isDarkNow = document.documentElement.classList.contains('dark')
+      setDarkMode(isDarkNow)
+    })
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    })
+
+    return () => observer.disconnect()
   }, [])
 
   const toggleDarkMode = () => {
-    document.documentElement.classList.toggle('dark')
-    setDarkMode(!darkMode)
+    const newDarkMode = !darkMode
+    if (newDarkMode) {
+      document.documentElement.classList.add('dark')
+      localStorage.setItem('theme', 'dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+      localStorage.setItem('theme', 'light')
+    }
+    setDarkMode(newDarkMode)
   }
 
   // Handle scroll to show unread badge
