@@ -1,18 +1,18 @@
-'use client'
+"use client";
 
-import { useState, useRef, useEffect, useMemo, useCallback } from 'react'
-import { useChat } from '@/hooks/useChat'
-import { ChatMessage } from './ChatMessage'
-import { ChatInput } from './ChatInput'
-import { TypingIndicator } from './TypingIndicator'
-import { motion } from 'framer-motion'
-import { cn } from '@/lib/utils'
+import { useState, useRef, useEffect, useMemo, useCallback } from "react";
+import { useChat } from "@/hooks/useChat";
+import { ChatMessage } from "./ChatMessage";
+import { ChatInput } from "./ChatInput";
+import { TypingIndicator } from "./TypingIndicator";
+import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 interface EnhancedChatProps {
-  eventId: string
-  currentUserId: number
-  currentUsername: string
-  className?: string
+  eventId: string;
+  currentUserId: number;
+  currentUsername: string;
+  className?: string;
 }
 
 export function EnhancedChat({
@@ -34,82 +34,84 @@ export function EnhancedChat({
     messagesEndRef,
     handleScroll,
     emojiReactions,
-  } = useChat(eventId)
+  } = useChat(eventId);
 
   const [replyTo, setReplyTo] = useState<{
-    id: string
-    username: string
-    message: string
-  } | null>(null)
-  const [darkMode, setDarkMode] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-  const messagesContainerRef = useRef<HTMLDivElement>(null)
+    id: string;
+    username: string;
+    message: string;
+  } | null>(null);
+  const [darkMode, setDarkMode] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
 
   // Initialize and sync dark mode
   useEffect(() => {
     // Check initial state
-    const isDark = document.documentElement.classList.contains('dark')
-    setDarkMode(isDark)
+    const isDark = document.documentElement.classList.contains("dark");
+    setDarkMode(isDark);
 
     // Watch for changes to the class
     const observer = new MutationObserver(() => {
-      const isDarkNow = document.documentElement.classList.contains('dark')
-      setDarkMode(isDarkNow)
-    })
+      const isDarkNow = document.documentElement.classList.contains("dark");
+      setDarkMode(isDarkNow);
+    });
 
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['class'],
-    })
+      attributeFilter: ["class"],
+    });
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
   const toggleDarkMode = () => {
-    const newDarkMode = !darkMode
+    const newDarkMode = !darkMode;
     if (newDarkMode) {
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('theme', 'dark')
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
     } else {
-      document.documentElement.classList.remove('dark')
-      localStorage.setItem('theme', 'light')
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
     }
-    setDarkMode(newDarkMode)
-  }
+    setDarkMode(newDarkMode);
+  };
 
   // Handle scroll to show unread badge
   const onScroll = useCallback(() => {
     if (messagesContainerRef.current) {
-      const { scrollTop, scrollHeight, clientHeight } = messagesContainerRef.current
-      const isAtBottom = scrollHeight - scrollTop - clientHeight < 100
-      setIsScrolled(!isAtBottom)
-      handleScroll()
+      const { scrollTop, scrollHeight, clientHeight } =
+        messagesContainerRef.current;
+      const isAtBottom = scrollHeight - scrollTop - clientHeight < 100;
+      setIsScrolled(!isAtBottom);
+      handleScroll();
     }
-  }, [handleScroll])
+  }, [handleScroll]);
 
   // Scroll to bottom when clicking unread badge
   const scrollToBottom = useCallback(() => {
     if (messagesContainerRef.current) {
-      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight
-      setIsScrolled(false)
+      messagesContainerRef.current.scrollTop =
+        messagesContainerRef.current.scrollHeight;
+      setIsScrolled(false);
     }
-  }, [])
+  }, []);
 
   // Filtered messages for search
   const filteredMessages = useMemo(() => {
-    if (!searchQuery.trim()) return messages
-    const query = searchQuery.toLowerCase()
+    if (!searchQuery.trim()) return messages;
+    const query = searchQuery.toLowerCase();
     return messages.filter(
       (msg) =>
         msg.message.toLowerCase().includes(query) ||
         msg.username.toLowerCase().includes(query)
-    )
-  }, [messages, searchQuery])
+    );
+  }, [messages, searchQuery]);
 
   return (
     <div
       className={cn(
-        'flex flex-col h-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-lg',
+        "flex flex-col h-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-lg",
         className
       )}
     >
@@ -118,8 +120,8 @@ export function EnhancedChat({
         <div className="flex items-center gap-2">
           <div
             className={cn(
-              'w-3 h-3 rounded-full',
-              isConnected ? 'bg-green-500' : 'bg-red-500'
+              "w-3 h-3 rounded-full",
+              isConnected ? "bg-green-500" : "bg-red-500"
             )}
           />
           <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
@@ -148,7 +150,7 @@ export function EnhancedChat({
             className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             aria-label="Toggle dark mode"
           >
-            {darkMode ? '☀️' : '🌙'}
+            {darkMode ? "☀️" : "🌙"}
           </button>
         </div>
       </div>
@@ -161,7 +163,9 @@ export function EnhancedChat({
       >
         {filteredMessages.length === 0 ? (
           <div className="text-center text-gray-500 dark:text-gray-400 py-8">
-            {searchQuery ? 'No messages found' : 'No messages yet. Start the conversation!'}
+            {searchQuery
+              ? "No messages found"
+              : "No messages yet. Start the conversation!"}
           </div>
         ) : (
           filteredMessages.map((message) => (
@@ -186,7 +190,7 @@ export function EnhancedChat({
           onClick={scrollToBottom}
           className="absolute bottom-20 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition-colors"
         >
-          {unreadCount} new message{unreadCount > 1 ? 's' : ''}
+          {unreadCount} new message{unreadCount > 1 ? "s" : ""}
         </motion.button>
       )}
 
@@ -199,6 +203,5 @@ export function EnhancedChat({
         currentUsername={currentUsername}
       />
     </div>
-  )
+  );
 }
-
