@@ -1,18 +1,18 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
+import { motion } from "framer-motion";
 
 interface Product {
-  id: string
-  name: string
-  sales: number
-  revenue: number
-  image?: string
+  id: string;
+  name: string;
+  sales: number;
+  revenue: number;
+  image?: string;
 }
 
 interface TopProductsProps {
-  products: Product[]
-  className?: string
+  products: Product[];
+  className?: string;
 }
 
 export function TopProducts({ products, className }: TopProductsProps) {
@@ -21,13 +21,13 @@ export function TopProducts({ products, className }: TopProductsProps) {
       className={`bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border border-gray-200 dark:border-gray-700 ${className}`}
     >
       <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
-        Top Selling Products
+        Produits les plus vendus
       </h3>
 
       <div className="space-y-3">
         {products.length === 0 ? (
           <p className="text-gray-500 dark:text-gray-400 text-center py-4">
-            No products data available
+            Aucune donnée de produits disponible
           </p>
         ) : (
           products.map((product, index) => (
@@ -55,7 +55,7 @@ export function TopProducts({ products, className }: TopProductsProps) {
                   {product.name}
                 </h4>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  {product.sales} sales
+                  {product.sales} ventes
                 </p>
               </div>
               <div className="text-right">
@@ -68,5 +68,5 @@ export function TopProducts({ products, className }: TopProductsProps) {
         )}
       </div>
     </div>
-  )
+  );
 }
