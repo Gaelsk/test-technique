@@ -3,6 +3,7 @@ import { SalesChart } from "@/components/dashboard/SalesChart";
 import { UpcomingEvents } from "@/components/dashboard/UpcomingEvents";
 import { TopProducts } from "@/components/dashboard/TopProducts";
 import { NotificationsList } from "@/components/dashboard/NotificationsList";
+import { NotificationCenter } from "@/components/notifications/NotificationCenter";
 import { subDays, format } from "date-fns";
 
 // This would normally fetch from an API
@@ -125,13 +126,16 @@ export default async function SellerDashboardPage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 md:p-8">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
-            Tableau de bord vendeur
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-2">
-            Vue d'ensemble de vos ventes, événements et performances
-          </p>
+        <div className="mb-8 flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
+              Tableau de bord vendeur
+            </h1>
+            <p className="text-gray-600 dark:text-gray-400 mt-2">
+              Vue d'ensemble de vos ventes, événements et performances
+            </p>
+          </div>
+          <NotificationCenter userId={102} />
         </div>
 
         {/* Stats Cards */}
