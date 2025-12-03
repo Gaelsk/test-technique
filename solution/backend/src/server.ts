@@ -11,6 +11,8 @@ import statsRoutes from './routes/statsRoutes';
 import adminRoutes from './routes/adminRoutes';
 import { productFeatureService } from './services/productFeatureService';
 import { advancedRateLimiter } from './middleware/advancedRateLimiter';
+import { notificationService } from './services/notificationService';
+import { setupNotificationHandlers } from './socket/notificationHandlers';
 
 dotenv.config();
 
@@ -50,8 +52,12 @@ io.on('connection', (socket) => {
   });
 });
 
-// Set Socket.io instance in service
+// Set Socket.io instance in services
 productFeatureService.setSocketIO(io);
+notificationService.setSocketIO(io);
+
+// Setup notification handlers
+setupNotificationHandlers(io);
 
 // Routes
 app.use('/api/live-events', advancedRateLimiter('normal'), productFeatureRoutes);

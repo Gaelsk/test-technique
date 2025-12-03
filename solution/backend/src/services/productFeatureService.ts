@@ -3,6 +3,7 @@ import { Product } from '../models/Product';
 import { getRedis } from '../config/redis';
 import { Server as SocketIOServer } from 'socket.io';
 import mongoose from 'mongoose';
+import { notificationService } from './notificationService';
 
 const CACHE_TTL = 5 * 60; // 5 minutes
 
@@ -83,6 +84,13 @@ export class ProductFeatureService {
         featuredAt: event.featuredProduct.featuredAt
       });
     }
+
+    // Emit notification
+    notificationService.notifyProductFeatured({
+      eventId,
+      productId: product.productId,
+      productName: product.name,
+    });
 
     return {
       productId: product.productId,
