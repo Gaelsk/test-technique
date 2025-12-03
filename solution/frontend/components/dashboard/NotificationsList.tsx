@@ -71,12 +71,12 @@ export function NotificationsList({
                       )}`}
                     >
                       {notification.type === "success"
-                      ? "succès"
-                      : notification.type === "warning"
-                      ? "avertissement"
-                      : notification.type === "error"
-                      ? "erreur"
-                      : "info"}
+                        ? "succès"
+                        : notification.type === "warning"
+                        ? "avertissement"
+                        : notification.type === "error"
+                        ? "erreur"
+                        : "info"}
                     </span>
                     {!notification.read && (
                       <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
