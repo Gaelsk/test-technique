@@ -13,6 +13,8 @@ import { productFeatureService } from './services/productFeatureService';
 import { advancedRateLimiter } from './middleware/advancedRateLimiter';
 import { notificationService } from './services/notificationService';
 import { setupNotificationHandlers } from './socket/notificationHandlers';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './config/swagger';
 
 dotenv.config();
 
@@ -64,6 +66,30 @@ app.use('/api/live-events', advancedRateLimiter('normal'), productFeatureRoutes)
 app.use('/api/live-events', advancedRateLimiter('normal'), statsRoutes);
 app.use('/api/admin', advancedRateLimiter('strict'), adminRoutes);
 
+// Swagger documentation
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+/**
+ * @swagger
+ * /health:
+ *   get:
+ *     summary: Health check endpoint
+ *     tags: [Health]
+ *     responses:
+ *       200:
+ *         description: Serveur opérationnel
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: ok
+ *                 timestamp:
+ *                   type: string
+ *                   format: date-time
+ */
 // Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });

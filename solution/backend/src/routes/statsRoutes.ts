@@ -6,6 +6,39 @@ import { validate } from '../middleware/validation';
 
 const router = Router();
 
+/**
+ * @swagger
+ * /api/live-events/{eventId}/stats:
+ *   get:
+ *     summary: Récupérer les statistiques d'un événement live
+ *     tags: [Statistics]
+ *     parameters:
+ *       - in: path
+ *         name: eventId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID de l'événement live
+ *     responses:
+ *       200:
+ *         description: Statistiques récupérées avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   $ref: '#/components/schemas/LiveEventStats'
+ *       400:
+ *         description: Erreur lors de la récupération des statistiques
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ */
 router.get(
   '/:eventId/stats',
   validate(Joi.object({ eventId: Joi.string().required() })),
@@ -28,4 +61,3 @@ router.get(
 );
 
 export default router;
-
