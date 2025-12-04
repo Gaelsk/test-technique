@@ -10,6 +10,235 @@ Vous postulez pour un poste de **Développeur Full-Stack** sur une plateforme de
 - **Frontend**: Next.js 14, React 18, TypeScript, Tailwind CSS
 - **Autres**: Docker, Kubernetes, AWS S3
 
+---
+
+## 🚀 Démarrage Rapide
+
+### Prérequis
+
+Avant de commencer, assurez-vous d'avoir installé :
+
+- **Node.js** 18+ ([Télécharger](https://nodejs.org/))
+- **npm** ou **yarn** (inclus avec Node.js)
+- **MongoDB** (optionnel - peut être mocké)
+- **Redis** (optionnel - peut être mocké)
+
+### Installation Rapide
+
+1. **Cloner le repository** (si applicable) ou naviguer vers le dossier du projet
+
+2. **Installer les dépendances du backend :**
+
+```bash
+cd solution/backend
+npm install
+```
+
+3. **Installer les dépendances du frontend :**
+
+```bash
+cd ../frontend
+npm install
+```
+
+### Configuration
+
+#### Backend
+
+1. **Créer le fichier `.env` dans `solution/backend/` :**
+
+```bash
+cd solution/backend
+cp .env.example .env
+```
+
+2. **Modifier les variables d'environnement dans `.env` :**
+
+```env
+PORT=5000
+API_URL=http://localhost:5000
+MONGODB_URI=mongodb://localhost:27017/liveshopping
+REDIS_URL=redis://localhost:6379
+USE_MOCK_REDIS=false
+FRONTEND_URL=http://localhost:3000
+```
+
+**Note :** Si vous n'avez pas MongoDB ou Redis installés, vous pouvez utiliser le mode mock :
+- `USE_MOCK_REDIS=true` pour utiliser un cache en mémoire
+
+#### Frontend
+
+1. **Créer le fichier `.env.local` dans `solution/frontend/` :**
+
+```bash
+cd solution/frontend
+cp .env.example .env.local
+```
+
+2. **Modifier les variables d'environnement dans `.env.local` :**
+
+```env
+NEXT_PUBLIC_SOCKET_URL=http://localhost:5000
+```
+
+### Lancement du Projet
+
+#### Option 1 : Lancer les deux services séparément (Recommandé pour le développement)
+
+**Terminal 1 - Backend :**
+
+```bash
+cd solution/backend
+npm run dev
+```
+
+Le backend sera accessible sur **http://localhost:5000**
+
+**Terminal 2 - Frontend :**
+
+```bash
+cd solution/frontend
+npm run dev
+```
+
+Le frontend sera accessible sur **http://localhost:3000**
+
+#### Option 2 : Utiliser des scripts npm (si configurés)
+
+```bash
+# À la racine du projet
+npm run dev:backend  # Si configuré
+npm run dev:frontend # Si configuré
+```
+
+### Initialisation de la Base de Données
+
+Pour peupler la base de données avec des données de test :
+
+```bash
+cd solution/backend
+npm run seed
+```
+
+Cela créera :
+- 3 événements live (ended, live, scheduled)
+- 9 produits répartis sur les événements
+- 6 commandes avec différents statuts
+
+### Vérification
+
+Une fois les services démarrés, vous devriez pouvoir accéder à :
+
+- **Frontend** : http://localhost:3000
+- **Backend API** : http://localhost:5000
+- **Documentation Swagger** : http://localhost:5000/api-docs
+- **Health Check** : http://localhost:5000/health
+
+### Pages Disponibles
+
+- **Page d'accueil** : http://localhost:3000
+- **Chat en temps réel** : http://localhost:3000/chat
+- **Dashboard vendeur** : http://localhost:3000/seller
+- **Liste des produits** : http://localhost:3000/products
+
+---
+
+## 📚 Documentation Détaillée
+
+Pour des instructions plus détaillées, consultez :
+
+- **[Backend README](solution/backend/README.md)** : Documentation complète du backend
+  - Configuration détaillée
+  - Endpoints API
+  - Architecture
+  - Dépannage
+
+- **[Frontend README](solution/frontend/README.md)** : Documentation complète du frontend
+  - Configuration détaillée
+  - Structure du projet
+  - Fonctionnalités
+  - Dépannage
+
+- **[SETUP_LOCAL.md](SETUP_LOCAL.md)** : Guide de configuration de l'environnement local
+  - Installation de MongoDB et Redis
+  - Configuration Docker
+  - Mode mock
+
+---
+
+## 🐳 Installation avec Docker (Optionnel)
+
+Si vous préférez utiliser Docker pour MongoDB et Redis :
+
+1. **Créer un fichier `docker-compose.yml` à la racine :**
+
+```yaml
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: test-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongodb_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    container_name: test-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  mongodb_data:
+  redis_data:
+```
+
+2. **Démarrer les services :**
+
+```bash
+docker-compose up -d
+```
+
+3. **Mettre à jour le `.env` du backend :**
+
+```env
+MONGODB_URI=mongodb://admin:password@localhost:27017/liveshopping?authSource=admin
+REDIS_URL=redis://localhost:6379
+```
+
+---
+
+## 🛠️ Dépannage Rapide
+
+### Le backend ne démarre pas
+
+- Vérifier que le port 5000 n'est pas déjà utilisé
+- Vérifier les variables d'environnement dans `.env`
+- Vérifier que MongoDB/Redis sont accessibles (ou utiliser le mode mock)
+
+### Le frontend ne se connecte pas au backend
+
+- Vérifier que le backend est démarré sur le port 5000
+- Vérifier `NEXT_PUBLIC_SOCKET_URL` dans `.env.local`
+- Vérifier les CORS côté backend
+
+### Erreurs de connexion MongoDB/Redis
+
+- Utiliser le mode mock : `USE_MOCK_REDIS=true`
+- Vérifier que les services sont démarrés (Docker ou installation locale)
+- Consulter les logs pour plus de détails
+
+Pour plus de solutions, consultez les sections de dépannage dans les README détaillés.
+
+---
+
 ## ⚠️ Important : Environnement de Développement
 
 **Ce test peut être réalisé avec des bases de données locales ou mockées.**
