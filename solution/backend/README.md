@@ -45,9 +45,9 @@ docker-compose up -d
 - **Linux** : `sudo apt-get install redis-server`
 - **Windows** : Utiliser WSL ou Docker
 
-#### Option 3 : Mode Mock (Sans Installation)
+#### Option 3 : Installation Locale
 
-Vous pouvez utiliser le mode mock pour développer sans installer MongoDB ou Redis. Voir la section [Configuration](#-configuration).
+Pour des instructions détaillées sur l'installation locale de MongoDB et Redis, consultez le fichier `SETUP_LOCAL.md` à la racine du projet.
 
 ## 📦 Installation
 
@@ -91,7 +91,6 @@ MONGODB_URI=mongodb://localhost:27017/liveshopping
 
 # Redis Configuration
 REDIS_URL=redis://localhost:6379
-USE_MOCK_REDIS=false
 
 # CORS Configuration
 FRONTEND_URL=http://localhost:3000
@@ -108,9 +107,7 @@ FRONTEND_URL=http://localhost:3000
 - **REDIS_URL** : Chaîne de connexion Redis
   - Format : `redis://[host]:[port]`
   - Exemple : `redis://localhost:6379`
-- **USE_MOCK_REDIS** : Utiliser un mock Redis en mémoire (true/false)
-  - `true` : Utilise un cache en mémoire (pas besoin de Redis)
-  - `false` : Utilise Redis réel
+  - **Note** : Redis est requis pour le cache et le rate limiting
 - **FRONTEND_URL** : URL du frontend pour CORS et Socket.io
   - Doit correspondre à l'URL du frontend Next.js
 
@@ -121,7 +118,6 @@ Si vous utilisez Docker Compose, utilisez ces valeurs :
 ```env
 MONGODB_URI=mongodb://admin:password@localhost:27017/liveshopping?authSource=admin
 REDIS_URL=redis://localhost:6379
-USE_MOCK_REDIS=false
 ```
 
 ## 🚀 Démarrage
@@ -458,8 +454,9 @@ Après 5 violations dans une fenêtre de 15 minutes, l'IP est bloquée pendant 3
 
 **Solutions :**
 1. Vérifier que Redis est démarré : `redis-cli ping` (devrait répondre `PONG`)
-2. Utiliser le mode mock : `USE_MOCK_REDIS=true`
-3. Vérifier l'URL dans `.env`
+2. Vérifier l'URL dans `.env` : `REDIS_URL=redis://localhost:6379`
+3. Vérifier que Redis est accessible sur le port 6379
+4. Si vous utilisez Docker, vérifier que le conteneur Redis est en cours d'exécution : `docker ps`
 
 ### Port Déjà Utilisé
 
@@ -495,7 +492,7 @@ Après 5 violations dans une fenêtre de 15 minutes, l'IP est bloquée pendant 3
 
 ## 📝 Notes Importantes
 
-- **Mode Mock** : Le système supporte un mode mock pour Redis. Activez-le avec `USE_MOCK_REDIS=true` si vous n'avez pas Redis installé.
+- **Redis Requis** : Redis est requis pour le cache et le rate limiting. Assurez-vous que Redis est installé et en cours d'exécution avant de démarrer le serveur.
 - **Cache** : Les produits featured et les statistiques sont mis en cache pour améliorer les performances.
 - **Notifications** : Les événements Socket.io sont émis automatiquement lors des actions (feature/unfeature, nouvelles commandes, etc.).
 - **Rate Limiting** : Le rate limiting est actif par défaut. Les headers HTTP standards sont inclus dans les réponses.

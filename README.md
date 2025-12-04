@@ -59,12 +59,10 @@ PORT=5000
 API_URL=http://localhost:5000
 MONGODB_URI=mongodb://localhost:27017/liveshopping
 REDIS_URL=redis://localhost:6379
-USE_MOCK_REDIS=false
 FRONTEND_URL=http://localhost:3000
 ```
 
-**Note :** Si vous n'avez pas MongoDB ou Redis installés, vous pouvez utiliser le mode mock :
-- `USE_MOCK_REDIS=true` pour utiliser un cache en mémoire
+**Note :** Redis est requis pour le cache et le rate limiting. Assurez-vous que Redis est installé et en cours d'exécution.
 
 #### Frontend
 
@@ -231,8 +229,10 @@ REDIS_URL=redis://localhost:6379
 
 ### Erreurs de connexion MongoDB/Redis
 
-- Utiliser le mode mock : `USE_MOCK_REDIS=true`
 - Vérifier que les services sont démarrés (Docker ou installation locale)
+- Vérifier les URLs de connexion dans `.env`
+- Pour Redis : `redis-cli ping` (devrait répondre `PONG`)
+- Pour MongoDB : Vérifier que le service est accessible sur le port 27017
 - Consulter les logs pour plus de détails
 
 Pour plus de solutions, consultez les sections de dépannage dans les README détaillés.
