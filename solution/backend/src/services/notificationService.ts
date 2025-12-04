@@ -70,6 +70,9 @@ export class NotificationService {
       eventId: productData.eventId,
     };
 
+    // Emit to all connected clients
+    this.emitNotification(notification);
+    // Emit to specific room (e.g., seller room, event room)
     this.emitNotification(notification, `live-event:${productData.eventId}`);
   }
 

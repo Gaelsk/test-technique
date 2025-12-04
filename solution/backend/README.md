@@ -96,3 +96,4 @@ Cela créera :
 - Les notifications temps réel sont émises via Socket.io
 - Le cache Redis est utilisé pour les produits featured (5 min) et les stats (1 min)
 
+
